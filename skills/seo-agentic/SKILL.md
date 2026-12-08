@@ -13,8 +13,9 @@ argument-hint: "[audit|fix|lighthouse|refresh] [url]"
 license: MIT
 metadata:
   author: AgriciDaniel
-  version: "2.5.0"
+  version: "2.5.1"
   category: seo
+  integration: "Playwright MCP for agent UX and media-query testing"
 ---
 
 # Agentic Browsing Readiness
@@ -54,8 +55,10 @@ Run the steps in this order and keep every tool's JSON for the report.
    Covers server-rendered content, robots.txt groups per AI agent and
    Content-Signal, llms.txt, Markdown delivery, ai-catalog.json, `/.well-known`
    documents, and WebMCP markup.
-3. **Accessibility tree.**
-   `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run agent_ux_check.py <url> --json`.
+3. **Accessibility tree and agent UX** (Playwright MCP).
+   `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/playwright_audit_agent_ux.py" <url> --json`.
+   Tests accessibility tree completeness, keyboard navigation, focus visibility, and media-query support.
+   Returns: `{agent_ux_score (0-100), keyboard_navigable, focus_visible, dark_mode_support, light_mode_support, screenshots}`.
    A local 0-100 heuristic; present it separately from the Lighthouse fraction.
    Page-level criteria: `references/agent-friendly-pages.md`.
 4. **WAF behaviour (only with authorization).** Add `--ua-matrix` to step 2
@@ -100,12 +103,18 @@ are listed as options either way.
 
 ## Report structure
 
-1. **Summary**: Lighthouse `X/N` (mobile and desktop), the Agent-UX heuristic,
+1. **Summary**: Lighthouse `X/N` (mobile and desktop), the Agent-UX heuristic (0-100),
    and the count of P0 failures. One sentence on what most limits agents today.
+   Include multi-viewport analysis (desktop, tablet, mobile).
 2. **Lighthouse Agentic Browsing**: each audit's status (pass, fail,
    informative, N/A) and the "paths" from `lighthouse_agentic.py` that add a
    counted audit, stated as options, not goals.
-3. **Findings by priority** with evidence (status codes, headers, rule ids,
+3. **Agent UX Analysis** (from Playwright MCP):
+   - Accessibility tree completeness
+   - Keyboard navigation & focus management
+   - Dark/light mode support
+   - Multi-viewport rendering (screenshots from light, dark, mobile)
+4. **Findings by priority** with evidence (status codes, headers, rule ids,
    selectors) and the fix.
 4. **Access policy**: one line each for training, search and user-triggered
    agents. Never merge them.
