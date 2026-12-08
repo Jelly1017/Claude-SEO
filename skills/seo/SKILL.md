@@ -6,8 +6,12 @@ argument-hint: "[command] [url]"
 license: MIT
 metadata:
   author: AgriciDaniel
-  version: "2.5.0"
+  version: "2.6.0"
   category: seo
+  integrations:
+    - humanizer (AI text humanization)
+    - makerskills (7 skills: deep-research, second-brain, decide, domain, radar, jab-hook, maker-council)
+    - claude-mem (persistent cross-session memory)
 ---
 
 # SEO: Universal SEO Analysis Skill
@@ -26,7 +30,8 @@ with a bare Python interpreter.
 
 Comprehensive SEO analysis across all industries (SaaS, local services,
 e-commerce, publishers, agencies). Orchestrates 25 sub-skills (22 core + 1 framework
-integration + 2 extension mirrors) and 19 sub-agents. A separate optional Firecrawl
+integration + 2 extension mirrors) + 7 makerskills integrations (humanizer, deep-research,
+second-brain, decide, domain, radar, jab-hook) and 19 sub-agents. A separate optional Firecrawl
 extension is also installable (see "Optional Extensions" below).
 
 ## Quick Reference
@@ -62,6 +67,13 @@ extension is also installable (see "Optional Extensions" below).
 | `/seo dataforseo [command]` | Live SEO data via DataForSEO (extension) |
 | `/seo image-gen [use-case] <description>` | AI image generation for SEO assets (extension) |
 | `/seo flow [stage] [url\|topic]` | FLOW framework: evidence-led prompts for Find, Leverage, Optimize, Win, or Local stages |
+| `/seo humanize <url or paste>` | Remove AI writing patterns from content, humanize prose (Humanizer skill) |
+| `/seo research <topic or competitor>` | Deep multi-source research with citations (deep-research skill) |
+| `/seo brain [capture\|query\|compile]` | Save SEO insights to knowledge vault (second-brain skill) |
+| `/seo decide <decision>` | Strategic decision workflow using 37signals framework (decide skill) |
+| `/seo domain <business-type>` | Hunt available .com domain for new SEO project (domain skill) |
+| `/seo monitor <sources>` | Auto-monitor SERP changes, competitor moves (radar skill) |
+| `/seo amplify <page-url>` | Distribute ranking pages across social channels (jab-hook skill) |
 | `/seo setup` | Explicitly create or refresh the isolated Python runtime and Chromium |
 | `/seo doctor` | Check runtime readiness without changing the system |
 
