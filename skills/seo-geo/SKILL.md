@@ -10,8 +10,9 @@ argument-hint: "[url]"
 license: MIT
 metadata:
   author: AgriciDaniel
-  version: "2.5.0"
+  version: "2.5.1"
   category: seo
+  integration: "Playwright MCP for network efficiency analysis"
 ---
 
 # AI Search / GEO Optimization (May 2026)
@@ -62,6 +63,25 @@ with their source and date, or leave them out.
 | Domain Rating (backlinks) | ~0.266 (weak) |
 
 **Only 11% of domains** are cited by both ChatGPT and Google AI Overviews for the same query, so platform-specific optimization is essential.
+
+---
+
+## Network Efficiency (Added: Playwright MCP Analysis)
+
+Fast-loading pages with minimal third-party bloat rank better and load faster for AI crawlers.
+
+**Check with Playwright MCP:**
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/playwright_audit_network.py" <url> --json
+```
+
+Returns: `{total_requests, total_size_bytes, third_party_count, third_party_size_bytes, failed_requests, slow_requests}`
+
+**AI-cited pages typically:**
+- Load in <2.5s (LCP ≤2.5s)
+- Keep third-party load <30% of total requests
+- Have <5% failed requests
+- Avoid render-blocking resources
 
 ---
 
