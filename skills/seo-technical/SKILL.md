@@ -10,8 +10,9 @@ argument-hint: "[url]"
 license: MIT
 metadata:
   author: AgriciDaniel
-  version: "2.5.0"
+  version: "2.5.1"
   category: seo
+  integration: "Playwright MCP for rendering analysis"
 ---
 
 # Technical SEO Audit
@@ -161,7 +162,11 @@ Allow: /
 - See seo-schema skill for full analysis
 
 ### 8. JavaScript Rendering
-- Method: `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run agentic_check.py <url> --json` reports visible words in the raw HTML (`server-rendered`); compare with `render_page.py <url> --mode always --json` when Chromium is available. Without Chromium, report the raw-HTML result and say rendered content was not compared.
+- Method: Use Playwright MCP for rendering checks (Playwright MCP server must be running).
+  - Run: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/playwright_audit_technical.py" <url> --json`
+  - Checks page renderability, JS execution, console errors, network activity, DOM structure
+  - Compares raw HTML vs rendered output automatically
+  - Returns: `{renderable, has_javascript, console_errors, network_errors, dom_size}`
 - Check if content visible in initial HTML vs requires JS
 - Identify client-side rendered (CSR) vs server-side rendered (SSR)
 - Flag SPA frameworks (React, Vue, Angular) that may cause indexing issues
