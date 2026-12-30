@@ -1,0 +1,371 @@
+{
+  "name": "jelly-toolbox",
+  "description": "Third-party Claude tools, each pinned to a reviewed commit",
+  "owner": {
+    "name": "Jelly"
+  },
+  "plugins": [
+    {
+      "name": "ui-ux-pro-max",
+      "description": "UI and UX design guidance for apps and sites",
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "sha": "c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6"
+      }
+    },
+    {
+      "name": "taste-skill",
+      "description": "Art direction that avoids generic AI looks",
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill",
+        "sha": "033b4aa63209158a6a8dd90c8a20bc2e782efbca"
+      }
+    },
+    {
+      "name": "impeccable",
+      "description": "Design critique and fixes (skill only, edit hooks left out)",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/pbakaus/impeccable.git",
+        "path": ".claude/skills/impeccable",
+        "sha": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad"
+      },
+      "skills": [
+        "./"
+      ],
+      "strict": false
+    },
+    {
+      "name": "archify",
+      "description": "Clickable architecture diagrams",
+      "source": {
+        "source": "github",
+        "repo": "tt-a1i/archify",
+        "sha": "4e9bcf344738873b4ae4601aee8be5a47262ddfa"
+      }
+    },
+    {
+      "name": "understand-anything",
+      "description": "Turns a codebase into a visual map",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Lum1104/Understand-Anything.git",
+        "path": "understand-anything-plugin",
+        "sha": "c52a8315e7e6df3c56cac6313a3d3dd9cbd7900a"
+      }
+    },
+    {
+      "name": "diagram-design",
+      "description": "Editorial-style diagrams",
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design",
+        "sha": "53c31583f133f4688563c1801725712152f3729f"
+      }
+    },
+    {
+      "name": "agent-reach",
+      "description": "Reads X, Reddit, YouTube and more (needs its own CLI)",
+      "source": {
+        "source": "github",
+        "repo": "Panniantong/Agent-Reach",
+        "sha": "6b0b283ef90c6078ba1e49d84bfd8b1b24b05722"
+      }
+    },
+    {
+      "name": "last30days",
+      "description": "What people said about a topic this month",
+      "source": {
+        "source": "github",
+        "repo": "mvanhorn/last30days-skill",
+        "sha": "df245e29a26abdecec7034c6162c93ec253a4783"
+      }
+    },
+    {
+      "name": "graphify",
+      "description": "Files as a map you can query (skill only, search hooks left out)",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/safishamsi/graphify.git",
+        "path": "skills/graphify",
+        "sha": "5e47ba759087462481ac1903a94134d394b83c48"
+      },
+      "skills": [
+        "./"
+      ],
+      "strict": false
+    },
+    {
+      "name": "exa",
+      "description": "Exa web search",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/exa-labs/exa-mcp-server.git",
+        "path": "plugins/exa",
+        "sha": "54f2e2d196b21b4cfc6d6464aed220cdb7b16752"
+      }
+    },
+    {
+      "name": "context7",
+      "description": "Current docs for code libraries",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/upstash/context7.git",
+        "path": "plugins/claude/context7",
+        "sha": "98a38b71cfd5867f424f9f485d66212d86d90155"
+      }
+    },
+    {
+      "name": "superpowers",
+      "description": "Plans and tests before coding",
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers",
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
+      }
+    },
+    {
+      "name": "ponytail",
+      "description": "Less code, same result (changes every session, off by default)",
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail",
+        "sha": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
+      }
+    },
+    {
+      "name": "example-skills",
+      "description": "Anthropic example skills (Word, Excel, PDF and slides already come with Claude)",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git",
+        "path": "skills",
+        "sha": "719bc4d770751e89b8937629f83a2f87bcdef070"
+      },
+      "strict": false,
+      "skills": [
+        "./algorithmic-art",
+        "./brand-guidelines",
+        "./canvas-design",
+        "./doc-coauthoring",
+        "./frontend-design",
+        "./internal-comms",
+        "./mcp-builder",
+        "./slack-gif-creator",
+        "./theme-factory",
+        "./web-artifacts-builder",
+        "./webapp-testing"
+      ]
+    },
+    {
+      "name": "caveman",
+      "description": "Very short replies (changes every session, off by default)",
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman",
+        "sha": "95227c7c981aa64e97c2398cb3d704e2612fe4b7"
+      }
+    },
+    {
+      "name": "session-memory",
+      "description": "Records sessions to a local memory (off by default)",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/thedotmack/claude-mem.git",
+        "path": "plugin",
+        "sha": "ef61a27dfc65abcf2e0ac4e4d5e86818e3b4af45"
+      }
+    },
+    {
+      "name": "blog-writer",
+      "description": "Blog research, writing and scoring",
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-blog",
+        "sha": "c513e548d083446c50807536ca6bdf907c127ce1"
+      }
+    },
+    {
+      "name": "geo-seo",
+      "description": "Visibility in ChatGPT and Perplexity",
+      "source": {
+        "source": "github",
+        "repo": "zubair-trabzada/geo-seo-claude",
+        "sha": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c"
+      },
+      "skills": [
+        "./geo",
+        "./skills"
+      ]
+    },
+    {
+      "name": "open-seo",
+      "description": "Rank tracking and keyword skills (skills only)",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills.git",
+        "path": "skills",
+        "sha": "8a417253da24e8378b609f71fd68411e42d7da7f"
+      },
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "mcp-search-console",
+      "description": "Google Search Console (needs Google credentials, off by default)",
+      "source": {
+        "source": "github",
+        "repo": "AminForou/mcp-gsc",
+        "sha": "c14acf58e8e6cf7b825995ede92f95533864e50c"
+      }
+    },
+    {
+      "name": "marketing-skills",
+      "description": "CRO, copy and growth",
+      "source": {
+        "source": "github",
+        "repo": "coreyhaines31/marketingskills",
+        "sha": "47035bbd89c1b472dc54c011189d234d68e9c234"
+      }
+    },
+    {
+      "name": "humanizer",
+      "description": "Removes AI writing patterns",
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer",
+        "sha": "4440bf266fc1958ed52729e830c0c9139f6dbfc3"
+      }
+    },
+    {
+      "name": "ai-marketing",
+      "description": "Marketing audits, strategy and campaigns",
+      "source": {
+        "source": "github",
+        "repo": "zubair-trabzada/ai-marketing-claude",
+        "sha": "e5aa0ea4c5f30d8bc08771e8ea932463e76d3356"
+      },
+      "skills": [
+        "./market",
+        "./skills"
+      ]
+    },
+    {
+      "name": "ai-marketing-skills",
+      "description": "Single Grain agency playbooks",
+      "source": {
+        "source": "github",
+        "repo": "ericosiu/ai-marketing-skills",
+        "sha": "962484b6efbc06c558c60eca53525778ed4a61a7"
+      }
+    },
+    {
+      "name": "paid-ads",
+      "description": "Audits for every ad platform",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/AgriciDaniel/claude-ads.git",
+        "path": "plugins/paid-ads",
+        "sha": "c2b4bd3f2194a4d8de8b9f015d9806b0cb71f9e8"
+      }
+    },
+    {
+      "name": "social-media-skills",
+      "description": "Hooks, posts, reels and newsletters",
+      "source": {
+        "source": "github",
+        "repo": "charlie947/social-media-skills",
+        "sha": "069809d9f43c5062218085a76e01a68ca1803536"
+      }
+    },
+    {
+      "name": "hyperframes",
+      "description": "HTML in, finished video out",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/heygen-com/hyperframes.git",
+        "path": "skills",
+        "sha": "4da04d9b639ba7fc56bd27f50d46e0946a717b00"
+      },
+      "skills": [
+        "./figma",
+        "./hyperframes",
+        "./hyperframes-cli",
+        "./hyperframes-registry",
+        "./media-use",
+        "./remotion-to-hyperframes",
+        "./reverse-any-video",
+        "./slideshow",
+        "./style-sampling"
+      ]
+    },
+    {
+      "name": "remotion",
+      "description": "Videos made with code",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/remotion-dev/remotion.git",
+        "path": "packages/skills",
+        "sha": "fb87a90afe831ac1ada3757f47398a8a0188f023"
+      }
+    },
+    {
+      "name": "viral-content",
+      "description": "Hooks and scripts for short video",
+      "source": {
+        "source": "github",
+        "repo": "vyralcontent/content-skills",
+        "sha": "349e495d97029a3e6303a7510e3f39c73f36d8fe"
+      }
+    },
+    {
+      "name": "n8n-skills",
+      "description": "Building n8n workflows",
+      "source": {
+        "source": "github",
+        "repo": "czlonkowski/n8n-skills",
+        "sha": "f370a6c7085e52ed9749c53820ff495584ecfbf2"
+      }
+    },
+    {
+      "name": "composio",
+      "description": "Connects apps through Composio (needs an account)",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/ComposioHQ/composio.git",
+        "path": "skills/composio",
+        "sha": "799ac6c5cc8937f8165e17af776413a20e6c17e9"
+      },
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "browser-use",
+      "description": "Lets Claude use websites (needs its own CLI)",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/browser-use/browser-use.git",
+        "path": "skills/browser-use",
+        "sha": "fb2d8d0d31b2ad1203c291c9f304a53e833d360f"
+      },
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "playwright",
+      "description": "Opens and tests sites in a browser",
+      "source": "./plugins/playwright"
+    },
+    {
+      "name": "n8n-mcp",
+      "description": "n8n node docs and workflow checks (no n8n account needed)",
+      "source": "./plugins/n8n-mcp"
+    }
+  ]
+}
